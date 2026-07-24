@@ -1,9 +1,11 @@
 {
   "last_updated": "2026-07-24",
-  "implementation_commit_sha": "e138da7ccb41351e259d4abc0bfc04c72449dbf5",
+  "implementation_commit_sha": "cc47e90d3f8ab0b602e09a575ddba181dc494105",
   "review_branch": "chore/task-001-project-foundation",
   "base_branch": "main",
   "review_pr_status": "open",
+  "review_pr_url": "https://github.com/affanfarrukh/pitchcrafts-gamify/pull/1",
+  "review_pr_number": 1,
   "review_status": "remediation_complete_pending_review",
   "task_status": {
     "TASK_001_PROJECT_FOUNDATION": "remediation_complete"
@@ -11,17 +13,17 @@
   "completed_features": [
     "Next.js App Router root setup",
     "TypeScript strict configuration",
-    "Tailwind CSS custom design tokens",
+    "Tailwind CSS custom design tokens with --font-inter CSS variable integration",
     "shadcn/ui foundation components",
     "Reusable game UI components",
     "Central environment configuration module (src/config/env.ts) rejecting template credentials",
     "Supabase client abstractions (browser/server) throwing explicit config errors when unconfigured and middleware skipping network requests",
     "Route group layouts ((auth) and (game)) and root loading skeleton",
-    "Accessible Dialog (role=dialog, aria-modal, aria-labelledby, aria-describedby, focus trapping, Escape listener) and Tooltip (aria-describedby)",
+    "Accessible Dialog (role=dialog, aria-modal, conditional aria-labelledby/describedby, focus trapping, focus restoration, backdrop click) and Tooltip (aria-describedby)",
     "Form input label association (htmlFor/id) and clean Link tags (no nested buttons)",
     ".env.example configuration with empty values",
     "Placeholder routes (/, /login, /signup, /app/dashboard, /app/map, /app/play, /admin, 404)",
-    "Expanded Vitest, RTL, and Playwright test setup (17 unit/integration tests + 14 e2e smoke tests with zero horizontal overflow assertions)",
+    "Expanded Vitest, RTL, and Playwright test setup (23 unit/integration tests + 14 e2e smoke tests with zero horizontal overflow assertions)",
     "Portable Playwright config and Linux-compatible GitHub Actions CI pipeline with Playwright e2e job",
     "Complete 19-document documentation system with preserved changelog history"
   ],

@@ -4,8 +4,10 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 interface DialogContextValue {
-  titleId: string;
-  descriptionId: string;
+  titleId?: string;
+  descriptionId?: string;
+  setTitleId: (id: string | undefined) => void;
+  setDescriptionId: (id: string | undefined) => void;
 }
 
 const DialogContext = React.createContext<DialogContextValue | null>(null);
@@ -20,8 +22,10 @@ export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
   const dialogRef = React.useRef<HTMLDivElement>(null);
   const previousActiveElement = React.useRef<HTMLElement | null>(null);
 
-  const titleId = React.useId();
-  const descriptionId = React.useId();
+  const [titleId, setTitleId] = React.useState<string | undefined>(undefined);
+  const [descriptionId, setDescriptionId] = React.useState<string | undefined>(
+    undefined
+  );
 
   React.useEffect(() => {
     if (open) {
@@ -70,7 +74,9 @@ export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
   if (!open) return null;
 
   return (
-    <DialogContext.Provider value={{ titleId, descriptionId }}>
+    <DialogContext.Provider
+      value={{ titleId, descriptionId, setTitleId, setDescriptionId }}
+    >
       <div
         className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
         onClick={() => onOpenChange?.(false)}
@@ -113,9 +119,17 @@ export function DialogTitle({
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   const context = React.useContext(DialogContext);
+  const generatedId = React.useId();
+  const titleId = id || generatedId;
+
+  React.useEffect(() => {
+    context?.setTitleId(titleId);
+    return () => context?.setTitleId(undefined);
+  }, [context, titleId]);
+
   return (
     <h3
-      id={id || context?.titleId}
+      id={titleId}
       className={cn("text-xl font-extrabold tracking-tight", className)}
       {...props}
     />
@@ -128,9 +142,17 @@ export function DialogDescription({
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
   const context = React.useContext(DialogContext);
+  const generatedId = React.useId();
+  const descriptionId = id || generatedId;
+
+  React.useEffect(() => {
+    context?.setDescriptionId(descriptionId);
+    return () => context?.setDescriptionId(undefined);
+  }, [context, descriptionId]);
+
   return (
     <p
-      id={id || context?.descriptionId}
+      id={descriptionId}
       className={cn("text-sm text-muted-foreground", className)}
       {...props}
     />

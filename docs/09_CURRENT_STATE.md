@@ -1,38 +1,40 @@
-# Current State
+# 09 — Current State
 
-## Document status
+## Executive Summary
+- **Current Phase:** Task 001R3 Foundation Finalisation Remediation
+- **Product Branding:** **Pitchcrafts Gamify** (Official)
+- **Repository URL:** `https://github.com/affanfarrukh/pitchcrafts-gamify.git`
+- **Default Base Branch:** `main`
+- **Active Task Branch:** `chore/task-001-project-foundation`
+- **Pull Request Status:** Open (`https://github.com/affanfarrukh/pitchcrafts-gamify/pull/1`)
+- **Review Status:** Remediation pushed; under Product Manager review
 
-- **Product:** Pitchcrafts Gamify
-- **Status:** Task 001 Remediation In Progress — All Fixes Implemented Locally
-- **Repository:** `affanfarrukh/pitchcrafts-gamify`
-- **Default Branch:** `main`
-- **Active Branch:** `chore/task-001-project-foundation`
-- **Last reviewed:** 2026-07-24
+---
 
-## Implemented Foundation & Remediation Work (Task 001)
+## Foundation Capabilities Completed
+1. **Next.js App Router Root:** App Router initialized with strict TypeScript configuration.
+2. **Design Tokens & Font Stack:** Custom Tailwind color tokens (`#fffcf5` background, `#704bd7` primary purple, `#ffd75e` yellow) and font stack `--font-inter` defined in `globals.css`.
+3. **Reusable Components & Accessibility:**
+   - Foundation UI: `Button`, `Card`, `Badge`, `Progress`, `Dialog`, `Input`, `Separator`, `Skeleton`, `Tooltip`.
+   - Game Components: `AppContainer`, `GameCard`, `SectionHeading`, `PrimaryButton`, `OutlineButton`, `PlaceholderAvatar`, `MetricCard`.
+   - Accessibility: Accessible `Dialog` with dynamic `role="dialog"`, `aria-modal`, conditional `aria-labelledby`/`aria-describedby`, focus trap, Escape listener, focus restoration, backdrop click; `Tooltip` with dynamic `aria-describedby`; `<label htmlFor="...">` and `<Input id="...">` associations on auth forms; no nested `<button>` inside `<Link>`.
+4. **Environment & Supabase Abstraction:**
+   - Central module `src/config/env.ts` rejecting template credentials (`your-supabase-project`, `your-anon-key`, `your-service-role-key`, `placeholder`, `unconfigured`, whitespace-only).
+   - Browser (`client.ts`) and server (`server.ts`) factories throwing explicit configuration Error when unconfigured.
+   - Middleware (`src/middleware.ts`) returning `NextResponse.next()` without initiating Supabase client or `auth.getUser()` calls when unconfigured.
+5. **Route-Group Layouts & Root Loading UI:**
+   - `src/app/(auth)/layout.tsx` (Auth route shell).
+   - `src/app/(game)/layout.tsx` (Game navigation shell).
+   - `src/app/loading.tsx` (Root loading skeleton).
+6. **Automated Testing Suite:**
+   - Vitest: 23 unit & integration tests across 10 test files (env template rejection, unconfigured Supabase factories, middleware behavior, Dialog accessibility, Tooltip binding, form labels, loading skeleton, 404 route, GameCard, dashboard).
+   - Playwright E2E: 14 cross-browser smoke tests verifying layout rendering and zero horizontal overflow (`scrollWidth <= clientWidth`) across Desktop Chrome & Mobile Chrome for all 7 application routes.
+7. **CI Pipeline & Documentation:**
+   - GitHub Actions `.github/workflows/ci.yml` running format, lint, typecheck, Vitest, Linux Playwright e2e (`npx playwright install --with-deps chromium`), and build.
+   - Complete 19-document documentation architecture synchronized under `docs/`.
 
-- Next.js App Router root application with TypeScript (strict mode), Tailwind CSS, ESLint, Prettier, and Inter font via `next/font/google`.
-- Design tokens for warm-cream background (`#fffcf5`), dark borders (`#141414`), hard shadows, rounded corners, purple/yellow/sky accents.
-- Reusable UI foundations: `GameCard`, `PrimaryButton`, `OutlineButton`, `SectionHeading`, `PlaceholderAvatar`, `MetricCard`.
-- Foundational `shadcn/ui` components with full accessibility:
-  - `Dialog`: `role="dialog"`, `aria-modal="true"`, focus trapping, Escape listener, focus restoration, backdrop click handling.
-  - `Tooltip`: `aria-describedby` connection between trigger and tooltip.
-  - `Button`, `Card`, `Badge`, `Progress`, `Input`, `Separator`, `Skeleton`.
-- Central environment configuration module (`src/config/env.ts`) providing validated environment handling.
-- Separated browser and server Supabase client factories (`src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`) and middleware session refresh foundation (skips fake network requests when unconfigured).
-- Route group layout shells: `src/app/(auth)/layout.tsx`, `src/app/(game)/layout.tsx`, and root loading skeleton `src/app/loading.tsx`.
-- Form accessibility fixes (explicit `htmlFor` / `id` connection for inputs, clean `<Link>` tags without nested `<button>` elements).
-- `.env.example` with Supabase environment variables.
-- Responsive placeholder routes: `/`, `/login`, `/signup`, `/app/dashboard`, `/app/map`, `/app/play`, `/admin`, and custom `not-found`.
-- Vitest, React Testing Library, and Playwright test suite (11 unit/integration tests + 6 e2e smoke tests).
-- Portable Playwright configuration and Linux-compatible GitHub Actions CI workflow (`.github/workflows/ci.yml`).
-- Complete 19-document documentation system under `docs/` and `docs/tasks/`.
+---
 
-## Work Not Started (Planned)
-
-- Production authentication (email/password, session enforcement)
-- Supabase database schema, seed data, and Row Level Security (RLS) policies
-- Server-authoritative game engine, answer validation, consequence calculation
-- Mission step components and challenge interactions
-- Full marketing landing page content
-- Admin CRUD interface for mission authoring
+## Next Steps Pending PM Review
+1. Await Product Manager approval for Task 001 Foundation into `main`.
+2. Proceed to Task 002 — Authentication & Profile Onboarding.
