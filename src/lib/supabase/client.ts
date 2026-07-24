@@ -5,10 +5,8 @@ export function createClient() {
   const { url, anonKey, isConfigured } = getSupabaseConfig();
 
   if (!isConfigured) {
-    // Return dummy client factory during unconfigured foundation state
-    return createBrowserClient(
-      "https://unconfigured.supabase.local",
-      "unconfigured-key"
+    throw new Error(
+      "Supabase client cannot be initialized: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are missing or set to template values."
     );
   }
 

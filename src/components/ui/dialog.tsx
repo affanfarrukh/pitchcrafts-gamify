@@ -3,6 +3,13 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
 
+interface DialogContextValue {
+  titleId: string;
+  descriptionId: string;
+}
+
+const DialogContext = React.createContext<DialogContextValue | null>(null);
+
 interface DialogProps {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -13,11 +20,13 @@ export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
   const dialogRef = React.useRef<HTMLDivElement>(null);
   const previousActiveElement = React.useRef<HTMLElement | null>(null);
 
+  const titleId = React.useId();
+  const descriptionId = React.useId();
+
   React.useEffect(() => {
     if (open) {
       previousActiveElement.current = document.activeElement as HTMLElement;
 
-      // Set focus inside dialog
       const focusable = dialogRef.current?.querySelectorAll<HTMLElement>(
         'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
       );
@@ -61,21 +70,25 @@ export function Dialog({ open = false, onOpenChange, children }: DialogProps) {
   if (!open) return null;
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-      onClick={() => onOpenChange?.(false)}
-    >
+    <DialogContext.Provider value={{ titleId, descriptionId }}>
       <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        tabIndex={-1}
-        className="relative w-full max-w-lg rounded-2xl border-4 border-border bg-surface p-6 shadow-hard animate-in fade-in-90 zoom-in-95 focus:outline-none"
-        onClick={(e) => e.stopPropagation()}
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+        onClick={() => onOpenChange?.(false)}
       >
-        {children}
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          aria-describedby={descriptionId}
+          tabIndex={-1}
+          className="relative w-full max-w-lg rounded-2xl border-4 border-border bg-surface p-6 shadow-hard animate-in fade-in-90 zoom-in-95 focus:outline-none"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {children}
+        </div>
       </div>
-    </div>
+    </DialogContext.Provider>
   );
 }
 
@@ -96,10 +109,13 @@ export function DialogHeader({
 
 export function DialogTitle({
   className,
+  id,
   ...props
 }: React.HTMLAttributes<HTMLHeadingElement>) {
+  const context = React.useContext(DialogContext);
   return (
     <h3
+      id={id || context?.titleId}
       className={cn("text-xl font-extrabold tracking-tight", className)}
       {...props}
     />
@@ -108,9 +124,15 @@ export function DialogTitle({
 
 export function DialogDescription({
   className,
+  id,
   ...props
 }: React.HTMLAttributes<HTMLParagraphElement>) {
+  const context = React.useContext(DialogContext);
   return (
-    <p className={cn("text-sm text-muted-foreground", className)} {...props} />
+    <p
+      id={id || context?.descriptionId}
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props}
+    />
   );
 }

@@ -3,15 +3,17 @@ import { cookies } from "next/headers";
 import { getSupabaseConfig } from "@/config/env";
 
 export function createClient() {
-  const cookieStore = cookies();
   const { url, anonKey, isConfigured } = getSupabaseConfig();
 
-  const supabaseUrl = isConfigured
-    ? url
-    : "https://unconfigured.supabase.local";
-  const supabaseAnonKey = isConfigured ? anonKey : "unconfigured-key";
+  if (!isConfigured) {
+    throw new Error(
+      "Supabase server client cannot be initialized: NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY are missing or set to template values."
+    );
+  }
 
-  return createServerClient(supabaseUrl, supabaseAnonKey, {
+  const cookieStore = cookies();
+
+  return createServerClient(url, anonKey, {
     cookies: {
       getAll() {
         return cookieStore.getAll();
