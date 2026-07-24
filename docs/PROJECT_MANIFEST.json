@@ -1,0 +1,31 @@
+{
+  "product_name": "Pitchcrafts Gamify",
+  "repository": "affanfarrukh/pitchcrafts-gamify",
+  "default_branch": "main",
+  "active_branch": "chore/task-001-project-foundation",
+  "product_owner": "Affan Farrukh",
+  "product_manager": "ChatGPT",
+  "lead_developer": "Antigravity",
+  "current_task": "TASK_001_PROJECT_FOUNDATION",
+  "tech_stack": {
+    "framework": "Next.js 14 App Router",
+    "language": "TypeScript",
+    "styling": "Tailwind CSS",
+    "ui_library": "shadcn/ui",
+    "backend": "Supabase",
+    "unit_testing": "Vitest + React Testing Library",
+    "e2e_testing": "Playwright",
+    "ci_cd": "GitHub Actions"
+  },
+  "visual_tokens": {
+    "background": "#fffcf5",
+    "surface": "#fffdf8",
+    "border": "#141414",
+    "purple": "#704bd7",
+    "yellow": "#ffd75e",
+    "sky": "#6ed0f5",
+    "green": "#69d3a2",
+    "orange": "#ff9f5c",
+    "shadow": "0 4px 0 rgba(20, 20, 20, 0.14)"
+  }
+}

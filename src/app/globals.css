@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #fffcf5;
+  --surface: #fffdf8;
+  --foreground: #101010;
+  --border: #141414;
+  --purple: #704bd7;
+  --yellow: #ffd75e;
+  --sky: #6ed0f5;
+  --green: #69d3a2;
+  --orange: #ff9f5c;
+}
+
+body {
+  color: var(--foreground);
+  background-color: var(--background);
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  min-height: 100vh;
+}
+
+/* Custom hard-border card styling */
+.game-card {
+  background-color: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 rgba(20, 20, 20, 0.14);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+.game-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(20, 20, 20, 0.18);
+}
+
+.game-button-primary {
+  background-color: var(--purple);
+  color: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(20, 20, 20, 0.25);
+  font-weight: 700;
+  transition: all 0.1s ease;
+}
+
+.game-button-primary:hover {
+  background-color: #5532b8;
+  transform: translateY(-1px);
+}
+
+.game-button-primary:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 rgba(20, 20, 20, 0.25);
+}
+
+.game-button-outline {
+  background-color: #ffffff;
+  color: var(--foreground);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 3px 0 rgba(20, 20, 20, 0.14);
+  font-weight: 600;
+  transition: all 0.1s ease;
+}
+
+.game-button-outline:hover {
+  background-color: #f8f6f0;
+  transform: translateY(-1px);
+}
