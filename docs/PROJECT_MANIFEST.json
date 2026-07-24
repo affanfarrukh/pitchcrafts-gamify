@@ -6,13 +6,13 @@
   "product_owner": "Affan Farrukh",
   "product_manager": "ChatGPT",
   "lead_developer": "Antigravity",
-  "current_task": "TASK_001_PROJECT_FOUNDATION",
+  "current_approved_task": "TASK_001_PROJECT_FOUNDATION",
   "tech_stack": {
     "framework": "Next.js 14 App Router",
-    "language": "TypeScript",
+    "language": "TypeScript (strict mode)",
     "styling": "Tailwind CSS",
     "ui_library": "shadcn/ui",
-    "backend": "Supabase",
+    "backend": "Supabase (Auth, RLS, Edge Functions)",
     "unit_testing": "Vitest + React Testing Library",
     "e2e_testing": "Playwright",
     "ci_cd": "GitHub Actions"
@@ -27,5 +27,54 @@
     "green": "#69d3a2",
     "orange": "#ff9f5c",
     "shadow": "0 4px 0 rgba(20, 20, 20, 0.14)"
-  }
+  },
+  "learning_worlds": [
+    {
+      "id": 1,
+      "name": "Problem Lab",
+      "focus": "TAM, SAM, SOM, Pain Validation"
+    },
+    {
+      "id": 2,
+      "name": "Customer Street",
+      "focus": "User Interviews, Personas, CAC"
+    },
+    {
+      "id": 3,
+      "name": "Market Arena",
+      "focus": "Competitors, Positioning, Value Prop"
+    },
+    {
+      "id": 4,
+      "name": "Money Room",
+      "focus": "CAPEX, OPEX, Burn, Runway, Margins"
+    },
+    {
+      "id": 5,
+      "name": "MVP Forge",
+      "focus": "Feature Prioritisation, Tech Debt, MVP"
+    },
+    {
+      "id": 6,
+      "name": "Sales Street",
+      "focus": "Sales Pipeline, LTV, Early Scale"
+    }
+  ],
+  "mvp_targets": {
+    "fictional_startup": "SaaS Employee Attendance Management App for Indian SMEs",
+    "initial_capital": "₹10,00,000",
+    "initial_runway_months": 10,
+    "total_worlds": 6,
+    "total_missions": 30,
+    "founder_levels": 10
+  },
+  "documentation_update_requirements": [
+    "docs/09_CURRENT_STATE.md",
+    "docs/10_DECISION_LOG.md",
+    "docs/11_CHANGELOG.md",
+    "docs/12_QUALITY_AND_RELEASE_CHECKLIST.md",
+    "docs/13_NEW_CHAT_HANDOFF.md",
+    "docs/PROJECT_MANIFEST.json",
+    "docs/PROJECT_CONTEXT.json"
+  ]
 }

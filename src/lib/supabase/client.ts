@@ -1,11 +1,16 @@
 import { createBrowserClient } from "@supabase/ssr";
+import { getSupabaseConfig } from "@/config/env";
 
 export function createClient() {
-  const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    "https://placeholder-project.supabase.co";
-  const supabaseAnonKey =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key";
+  const { url, anonKey, isConfigured } = getSupabaseConfig();
 
-  return createBrowserClient(supabaseUrl, supabaseAnonKey);
+  if (!isConfigured) {
+    // Return dummy client factory during unconfigured foundation state
+    return createBrowserClient(
+      "https://unconfigured.supabase.local",
+      "unconfigured-key"
+    );
+  }
+
+  return createBrowserClient(url, anonKey);
 }

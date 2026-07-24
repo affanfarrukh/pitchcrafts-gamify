@@ -1,21 +1,25 @@
 {
   "last_updated": "2026-07-24",
-  "latest_commit_sha": "c0e3c854c6bfa6feecbd5e8cfcdde26d36e8aa78",
-  "pr_url": "https://github.com/affanfarrukh/pitchcrafts-gamify/pull/new/chore/task-001-project-foundation",
+  "implementation_commit_sha": "PENDING_REMEDIATION_COMMIT",
+  "review_branch": "chore/task-001-project-foundation",
+  "review_pr_status": "not_opened",
+  "review_status": "remediation_in_progress",
   "task_status": {
-    "TASK_001_PROJECT_FOUNDATION": "completed"
+    "TASK_001_PROJECT_FOUNDATION": "remediation_in_progress"
   },
   "completed_features": [
     "Next.js App Router root setup",
     "TypeScript strict configuration",
-    "Tailwind CSS custom design tokens",
+    "Tailwind CSS custom design tokens with Inter font integration",
     "shadcn/ui foundation components",
     "Reusable game UI components",
-    "Supabase client abstractions (browser/server)",
+    "Supabase client abstractions with central env validation module (src/config/env.ts)",
+    "Route group layouts ((auth) and (game)) and root loading skeleton",
+    "Accessible Dialog (role=dialog, aria-modal, focus trapping, Escape listener) and Tooltip (aria-describedby)",
     ".env.example configuration",
     "Placeholder routes (/, /login, /signup, /app/dashboard, /app/map, /app/play, /admin, 404)",
-    "Vitest, RTL, and Playwright test setup",
-    "GitHub Actions CI pipeline",
+    "Expanded Vitest, RTL, and Playwright test setup",
+    "Linux-compatible GitHub Actions CI pipeline with Playwright e2e job",
     "Complete 19-document documentation system"
   ],
   "pending_features": [
@@ -25,6 +29,5 @@
     "Challenge component implementations",
     "Admin CRUD management"
   ],
-  "pr_status": "open",
   "recommended_next_task": "TASK_002_AUTHENTICATION_AND_PROFILE_ONBOARDING"
 }

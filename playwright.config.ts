@@ -1,7 +1,4 @@
 import { defineConfig, devices } from "@playwright/test";
-import path from "path";
-
-process.env.PLAYWRIGHT_BROWSERS_PATH = path.join("D:", ".playwright-browsers");
 
 export default defineConfig({
   testDir: "./tests/e2e",

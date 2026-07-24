@@ -1,14 +1,15 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { getSupabaseConfig } from "@/config/env";
 
 export function createClient() {
   const cookieStore = cookies();
+  const { url, anonKey, isConfigured } = getSupabaseConfig();
 
-  const supabaseUrl =
-    process.env.NEXT_PUBLIC_SUPABASE_URL ||
-    "https://placeholder-project.supabase.co";
-  const supabaseAnonKey =
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key";
+  const supabaseUrl = isConfigured
+    ? url
+    : "https://unconfigured.supabase.local";
+  const supabaseAnonKey = isConfigured ? anonKey : "unconfigured-key";
 
   return createServerClient(supabaseUrl, supabaseAnonKey, {
     cookies: {

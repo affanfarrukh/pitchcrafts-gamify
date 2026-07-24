@@ -3,8 +3,6 @@ import { AppContainer } from "@/components/layout/AppContainer";
 import { GameCard } from "@/components/game/GameCard";
 import { SectionHeading } from "@/components/game/SectionHeading";
 import { Badge } from "@/components/ui/badge";
-import { PrimaryButton } from "@/components/game/PrimaryButton";
-import { OutlineButton } from "@/components/game/OutlineButton";
 
 const worlds = [
   {
@@ -75,8 +73,11 @@ export default function StartupMapPage() {
             badgeColor="purple"
           />
         </div>
-        <Link href="/app/dashboard">
-          <OutlineButton className="text-xs">Back to Dashboard</OutlineButton>
+        <Link
+          href="/app/dashboard"
+          className="bg-surface hover:bg-muted text-foreground font-semibold py-2 px-4 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+        >
+          Back to Dashboard
         </Link>
       </div>
 
@@ -110,10 +111,11 @@ export default function StartupMapPage() {
                 {world.missions} Missions
               </span>
               {world.status === "active" ? (
-                <Link href="/app/play" passHref>
-                  <PrimaryButton className="text-xs py-1.5 px-3">
-                    Enter World
-                  </PrimaryButton>
+                <Link
+                  href="/app/play"
+                  className="bg-purple hover:bg-purple-dark text-white font-bold py-1.5 px-3 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+                >
+                  Enter World
                 </Link>
               ) : (
                 <span className="text-xs font-bold text-muted-foreground bg-muted px-2.5 py-1 rounded-lg border border-border">

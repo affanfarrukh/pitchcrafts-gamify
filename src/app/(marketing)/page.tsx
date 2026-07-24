@@ -1,8 +1,6 @@
 import Link from "next/link";
 import { AppContainer } from "@/components/layout/AppContainer";
 import { GameCard } from "@/components/game/GameCard";
-import { PrimaryButton } from "@/components/game/PrimaryButton";
-import { OutlineButton } from "@/components/game/OutlineButton";
 import { SectionHeading } from "@/components/game/SectionHeading";
 import { PlaceholderAvatar } from "@/components/game/PlaceholderAvatar";
 
@@ -23,15 +21,17 @@ export default function MarketingLandingPage() {
             </span>
           </div>
           <div className="flex items-center space-x-3">
-            <Link href="/login" passHref>
-              <OutlineButton className="py-1.5 px-3 text-xs sm:text-sm">
-                Log In
-              </OutlineButton>
+            <Link
+              href="/login"
+              className="bg-surface hover:bg-muted text-foreground font-semibold py-1.5 px-3 rounded-xl border-2 border-border shadow-hard-sm text-xs sm:text-sm transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+            >
+              Log In
             </Link>
-            <Link href="/signup" passHref>
-              <PrimaryButton className="py-1.5 px-3 text-xs sm:text-sm">
-                Start Playing
-              </PrimaryButton>
+            <Link
+              href="/signup"
+              className="bg-purple hover:bg-purple-dark text-white font-bold py-1.5 px-3 rounded-xl border-2 border-border shadow-hard-sm text-xs sm:text-sm transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+            >
+              Start Playing
             </Link>
           </div>
         </AppContainer>
@@ -53,15 +53,17 @@ export default function MarketingLandingPage() {
               level up your venture.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <Link href="/signup" passHref>
-                <PrimaryButton className="text-base px-6 py-3">
-                  Launch Your Startup
-                </PrimaryButton>
+              <Link
+                href="/signup"
+                className="bg-purple hover:bg-purple-dark text-white font-bold px-6 py-3 rounded-xl border-2 border-border shadow-hard-sm text-base transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+              >
+                Launch Your Startup
               </Link>
-              <Link href="/app/dashboard" passHref>
-                <OutlineButton className="text-base px-6 py-3">
-                  Explore Demo Dashboard
-                </OutlineButton>
+              <Link
+                href="/app/dashboard"
+                className="bg-surface hover:bg-muted text-foreground font-semibold px-6 py-3 rounded-xl border-2 border-border shadow-hard-sm text-base transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+              >
+                Explore Demo Dashboard
               </Link>
             </div>
           </div>
@@ -149,9 +151,15 @@ export default function MarketingLandingPage() {
         <AppContainer className="flex flex-col sm:flex-row items-center justify-between text-xs text-muted-foreground py-0 gap-4">
           <p>© 2026 Pitchcrafts Gamify. All rights reserved.</p>
           <div className="flex space-x-4 font-bold">
-            <Link href="/app/dashboard">Dashboard</Link>
-            <Link href="/app/map">World Map</Link>
-            <Link href="/admin">Admin</Link>
+            <Link href="/app/dashboard" className="hover:underline">
+              Dashboard
+            </Link>
+            <Link href="/app/map" className="hover:underline">
+              World Map
+            </Link>
+            <Link href="/admin" className="hover:underline">
+              Admin
+            </Link>
           </div>
         </AppContainer>
       </footer>

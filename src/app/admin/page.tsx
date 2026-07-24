@@ -3,7 +3,6 @@ import { AppContainer } from "@/components/layout/AppContainer";
 import { GameCard } from "@/components/game/GameCard";
 import { SectionHeading } from "@/components/game/SectionHeading";
 import { Badge } from "@/components/ui/badge";
-import { OutlineButton } from "@/components/game/OutlineButton";
 
 export default function AdminDashboardPage() {
   return (
@@ -15,8 +14,11 @@ export default function AdminDashboardPage() {
           badge="Admin Portal"
           badgeColor="orange"
         />
-        <Link href="/">
-          <OutlineButton className="text-xs">Back to Home</OutlineButton>
+        <Link
+          href="/"
+          className="bg-surface hover:bg-muted text-foreground font-semibold py-2 px-4 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+        >
+          Back to Home
         </Link>
       </div>
 

@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { AppContainer } from "@/components/layout/AppContainer";
 import { GameCard } from "@/components/game/GameCard";
-import { SectionHeading } from "@/components/game/SectionHeading";
 import { PrimaryButton } from "@/components/game/PrimaryButton";
 import { OutlineButton } from "@/components/game/OutlineButton";
 import { Badge } from "@/components/ui/badge";
@@ -20,8 +19,11 @@ export default function MissionPlayPage() {
             Mission 1.1: TAM vs SAM Calculation
           </h1>
         </div>
-        <Link href="/app/dashboard">
-          <OutlineButton className="text-xs">Exit Mission</OutlineButton>
+        <Link
+          href="/app/dashboard"
+          className="bg-surface hover:bg-muted text-foreground font-semibold py-2 px-4 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+        >
+          Exit Mission
         </Link>
       </div>
 

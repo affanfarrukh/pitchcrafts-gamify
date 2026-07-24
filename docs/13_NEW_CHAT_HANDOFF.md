@@ -12,18 +12,20 @@
 
 ## Current Status
 
-Task 001 (Project Foundation) is implemented, verified with automated tests, and ready for Product Manager review.
+Task 001 remediation fixes implemented, verified via unit/integration/e2e tests and production build, pushed to GitHub, and ready for Product Manager review.
 
-## Foundation Implemented
+## Foundation & Remediation Implemented
 
-- Next.js App Router root setup with TypeScript (strict mode), Tailwind CSS, ESLint, Prettier.
-- Visual tokens: warm off-white `#fffcf5`, dark outlines `#141414`, hard box shadows, rounded cards, purple/yellow/sky accents.
-- Reusable design components & shadcn UI foundations.
-- Separated browser/server Supabase client factories and session middleware foundation.
+- Next.js App Router root setup with TypeScript (strict mode), Tailwind CSS, ESLint, Prettier, and Inter font variable `--font-inter`.
+- Design tokens: warm off-white `#fffcf5`, dark outlines `#141414`, hard box shadows, rounded cards, purple/yellow/sky accents.
+- Central environment configuration module (`src/config/env.ts`) avoiding fake network calls in middleware.
+- Accessible UI components (`Dialog` with focus trap/role/aria-modal, `Tooltip` with aria-describedby).
+- Route group layouts `(auth)` and `(game)` plus root `loading.tsx` skeleton.
+- Accessibility & HTML cleanup (`htmlFor`/`id` on form inputs, clean `<Link>` elements without inner `<button>`).
 - Responsive placeholder routes (`/`, `/login`, `/signup`, `/app/dashboard`, `/app/map`, `/app/play`, `/admin`).
-- Vitest, React Testing Library, and Playwright tests passing.
-- GitHub Actions CI pipeline configured.
-- Complete documentation suite created under `docs/`.
+- Vitest, RTL, and Playwright tests passing (11 unit/integration tests + 6 Playwright e2e smoke tests).
+- Portable Playwright configuration and Linux-compatible GitHub Actions CI workflow (`.github/workflows/ci.yml`).
+- Complete 19-document documentation system created under `docs/`.
 
 ## Next Recommended Task
 

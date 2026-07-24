@@ -1,16 +1,20 @@
 # 11 — Changelog
 
-## [Task 001] — 2026-07-24
+## [Task 001 Remediation] — 2026-07-24
 
-### Added
+### Fixed
 
-- Initialized Next.js App Router root application with TypeScript (strict mode), Tailwind CSS, ESLint, and Prettier.
-- Created custom design tokens matching approved visual direction (`#fffcf5` background, `#704bd7` primary purple, `#ffd75e` yellow, hard dark borders, hard shadows, rounded corners).
-- Added foundational `shadcn/ui` components (`Button`, `Card`, `Badge`, `Progress`, `Dialog`, `Input`, `Separator`, `Skeleton`, `Tooltip`).
-- Added reusable game components (`AppContainer`, `GameCard`, `SectionHeading`, `PrimaryButton`, `OutlineButton`, `PlaceholderAvatar`, `MetricCard`).
-- Implemented separated browser and server Supabase client abstractions (`src/lib/supabase/client.ts`, `src/lib/supabase/server.ts`) and middleware session foundation (`src/middleware.ts`).
-- Created `.env.example` with Supabase environment variables.
-- Created minimal responsive placeholder routes: `/`, `/login`, `/signup`, `/app/dashboard`, `/app/map`, `/app/play`, `/admin`, and custom `not-found`.
-- Configured Vitest, React Testing Library, and Playwright with unit test (`GameCard.test.tsx`), integration route test (`dashboard.test.tsx`), and e2e smoke test (`smoke.spec.ts`).
-- Created GitHub Actions CI pipeline `.github/workflows/ci.yml`.
-- Established complete 19-document documentation system under `docs/`.
+- Established `main` as remote default branch on GitHub and aligned local/remote branch tracking (`main` base, `chore/task-001-project-foundation` feature branch).
+- Recorded Decision 003 in `docs/10_DECISION_LOG.md` for repository bootstrap.
+- Removed machine-specific `D:\.playwright-browsers` path from `playwright.config.ts` for full cross-platform portability.
+- Added Linux Playwright e2e test execution step to `.github/workflows/ci.yml`.
+- Created central environment configuration module `src/config/env.ts` and updated browser, server, and middleware Supabase factories.
+- Updated middleware to skip `supabase.auth.getUser()` when unconfigured, preventing fake network requests.
+- Added route group layouts `src/app/(auth)/layout.tsx` and `src/app/(game)/layout.tsx`, root loading skeleton `src/app/loading.tsx`, and Inter font integration via `next/font/google`.
+- Corrected Dialog accessibility (`role="dialog"`, `aria-modal="true"`, focus trap, Escape key listener, backdrop close).
+- Corrected Tooltip accessibility (`aria-describedby` trigger binding).
+- Fixed form input label associations (`htmlFor` / `id`) on `/login` and `/signup`.
+- Eliminated invalid nested `<button>` elements inside Next.js `<Link>` tags across all page components.
+- Expanded test suite to 11 unit/integration tests covering env, middleware, Dialog/Tooltip accessibility, form inputs, loading skeleton, and 404 routes.
+- Removed duplicate document `docs/TASK_001_PROJECT_FOUNDATION.md` (retaining `docs/tasks/001_PROJECT_FOUNDATION.md`).
+- Expanded `README.md`, `docs/00_START_HERE.md`, and `docs/PROJECT_MANIFEST.json` with baseline facts and source-of-truth rules.

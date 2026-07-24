@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  build-and-test:
+  build-lint-test:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -22,6 +22,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Run Prettier check
+        run: npm run format:check
+
       - name: Run ESLint
         run: npm run lint
 
@@ -31,8 +34,16 @@ jobs:
       - name: Run Vitest unit & integration tests
         run: npm run test
 
+      - name: Install Playwright browsers with OS dependencies
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright e2e smoke tests
+        run: npm run test:e2e
+        env:
+          CI: "true"
+
       - name: Run production build
         run: npm run build
         env:
-          NEXT_PUBLIC_SUPABASE_URL: "https://placeholder-project.supabase.co"
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: "placeholder-anon-key"
+          NEXT_PUBLIC_SUPABASE_URL: ""
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ""

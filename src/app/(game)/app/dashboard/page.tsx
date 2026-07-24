@@ -3,8 +3,6 @@ import { AppContainer } from "@/components/layout/AppContainer";
 import { GameCard } from "@/components/game/GameCard";
 import { MetricCard } from "@/components/game/MetricCard";
 import { SectionHeading } from "@/components/game/SectionHeading";
-import { PrimaryButton } from "@/components/game/PrimaryButton";
-import { OutlineButton } from "@/components/game/OutlineButton";
 import { PlaceholderAvatar } from "@/components/game/PlaceholderAvatar";
 import { Progress } from "@/components/ui/progress";
 import { Badge } from "@/components/ui/badge";
@@ -29,13 +27,17 @@ export default function StartupDashboardPage() {
           </div>
         </div>
         <div className="flex items-center space-x-3 w-full sm:w-auto">
-          <Link href="/app/map" passHref className="w-full sm:w-auto">
-            <OutlineButton className="w-full text-xs">World Map</OutlineButton>
+          <Link
+            href="/app/map"
+            className="w-full sm:w-auto text-center bg-surface hover:bg-muted text-foreground font-semibold py-2 px-4 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+          >
+            World Map
           </Link>
-          <Link href="/app/play" passHref className="w-full sm:w-auto">
-            <PrimaryButton className="w-full text-xs">
-              Continue Mission 1.1
-            </PrimaryButton>
+          <Link
+            href="/app/play"
+            className="w-full sm:w-auto text-center bg-purple hover:bg-purple-dark text-white font-bold py-2 px-4 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+          >
+            Continue Mission 1.1
           </Link>
         </div>
       </header>
@@ -107,8 +109,11 @@ export default function StartupDashboardPage() {
             cost of missed employee hours.
           </p>
           <div className="pt-2">
-            <Link href="/app/play" passHref>
-              <PrimaryButton>Start Mission Challenge</PrimaryButton>
+            <Link
+              href="/app/play"
+              className="inline-block bg-purple hover:bg-purple-dark text-white font-bold py-2.5 px-5 rounded-xl border-2 border-border shadow-hard-sm text-xs transition-all duration-150 active:translate-y-0.5 active:shadow-none"
+            >
+              Start Mission Challenge
             </Link>
           </div>
         </GameCard>
